@@ -22,3 +22,6 @@ require __DIR__ . '/auth.php';
 // });
 
 Route::get('/', [PageController::class, 'welcome'])->name('home.page');
+Route::view('/storefront-preview', 'storefront-preview')->name('storefront.preview');
+Route::view('/faq-preview', 'faq-preview')->name('faq.preview');
+Route::view('/test', 'reviews-preview')->name('test');
