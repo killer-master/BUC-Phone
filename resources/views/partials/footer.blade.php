@@ -1,130 +1,62 @@
 <!-- Footer starts -->
 <section class="">
-    <footer class=" text-lg-start text-body-light text-black" style="background-color: black">
-        <!-- Section: Social media -->
-
-        <section class="d-flex justify-content-between p-4" style="background-color: black">
-            <!-- Left -->
-            <div class="me-5 text-light">
-                <span>Get connected with us on social networks:</span>
-            </div>
-            <!-- Left -->
-
-            <!-- Right -->
-            <div>
-                <a href="#" class="footer-logo me-4" target="_blank" style="text-decoration: none;">
-                    <i class="fab fa-facebook"></i>
-                </a>
-                <a href="#" class="footer-logo me-4" target="_blank" style="text-decoration: none;">
-                    <i class="fab fa-tiktok"></i>
-                </a>
-                <a href="#" class="footer-logo me-4" target="_blank" style="text-decoration: none;">
-                    <i class="fab fa-whatsapp"></i>
-                </a>
-                {{-- <a href="google.com" class="footer-logo me-4" target="_blank" style="text-decoration: none;">
-                        <i class="fab fa-whatsapp"></i>
-                    </a> --}}
-                <a href="https://www.instagram.com/leslieamadii" target="_blank" blank class="footer-logo me-4"
-                    style="text-decoration: none;">
-                    <i class="fab fa-instagram"></i>
-                </a>
-            </div>
-        </section>
-        <!-- Right -->
-
-        <!-- Section: Social media -->
-
-        <!-- Section: Links  -->
-        <section class="">
-            <div class="container text-center text-md-start mt-5">
-                <!-- Grid row -->
-                <div class="row mt-3">
-                    <!-- Grid column -->
-                    <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
-                        <!-- Content -->
-                        <a href="{{ route('home.page') }}">
-                            <img src="{{ asset('assets/images/buc-footer.jpg') }}"
-                                style="width: 12rem; border-radius: 1rem;"> <br>
-                        </a>
-                        <!-- <h1 class="text-uppercase fw-bold"> <span style="color: blue;">se</span><span
-                                    style="color: red;">ka</span><span style="color: blue;">ni</span></h1> -->
-                        
-                        <p class="text-white pt-5">
-                            A place where everything meets.
-                        </p>
+    <footer class="storefront-tech-footer">
+        <div class="storefront-tech-footer__inner">
+            <div class="storefront-tech-footer__main">
+                <div class="storefront-tech-footer__brand-block">
+                    <a class="storefront-tech-footer__brand" href="{{ route('home.page') }}" aria-label="BUC home">
+                        <img src="{{ asset('assets/images/buc-logo.jpg') }}" alt="" width="42" height="42">
+                        <span>BUC<span>.</span></span>
+                    </a>
+                    <p>Great tech shouldn't cost a fortune. We inspect, clean and certify every device, then back it with a 12-Month BUC Warranty.</p>
+                    <div class="row pb-3">
+                        <div class="col-1 buc-footer-icon">
+                            <a href="#">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                        </div>
+                        <div class="col-1 buc-footer-icon">
+                            <a href="#">
+                                <i class="fa-brands fa-facebook"></i>
+                            </a>
+                        </div>
+                        <div class="col-1 buc-footer-icon">
+                            <a href="#">
+                                <i class="fa-brands fa-tiktok"></i>
+                            </a>
+                        </div>
+                        <div class="col-1 buc-footer-icon">
+                            <a href="#">
+                                <i class="fa-brands fa-x"></i>
+                            </a>
+                        </div>
                     </div>
-                    <!-- Grid column -->
-
-                    <!-- Grid column -->
-                    <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
-                        <!-- Links -->
-                        <h6 class="text-uppercase fw-bold" style="color: var(--sekani-color);">services</h6>
-                        <hr class="mb-4 mt-0 d-inline-block mx-auto"
-                            style="width: 60px; background-color: black; height: 2px" />
-                        <p>
-                            <a href="#"
-                                class="text-decoration-none text-capitalize footer-hover">Eatery</a>
-                        </p>
-                        <p>
-                            <a href="#"
-                                class="text-decoration-none text-capitalize footer-hover">vip lounge</a>
-                        </p>
-                        <p>
-                            <a href="#"
-                                class="text-decoration-none text-capitalize footer-hover">unisex
-                                saloon</a>
-                        </p>
-                        <p>
-                            <a href="#"
-                                class="text-decoration-none text-capitalize footer-hover">pool bar</a>
-                        </p>
-                        <p>
-                            <a href="#"
-                                class="text-decoration-none text-capitalize footer-hover">Outdoor catering
-                                and event planning</a>
-                        </p>
-                        <p>
-                            <a href="#"
-                                class="text-decoration-none text-capitalize footer-hover">games arena</a>
-                        </p>
-                        <p>
-                            <a href="#"
-                                class="text-decoration-none text-capitalize footer-hover">fitness
-                                center</a>
-                        </p>
-                        <p>
-                            <a href="#"
-                                class="text-decoration-none text-capitalize footer-hover">rooftop
-                                lounge</a>
-                        </p>
-                        <p>
-                            <a href="#"
-                                class="text-decoration-none text-capitalize footer-hover">pastry and
-                                bread</a>
-                        </p>
-                    </div>
-                    <!-- Grid column -->
-
-                    <!-- Grid column -->
-                    <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
-                        <!-- Links -->
-                        <h6 class="text-uppercase fw-bold" style="color: var(--sekani-color);">Useful links</h6>
-                        <hr class="mb-4 mt-0 d-inline-block mx-auto"
-                            style="width: 60px; background-color: black; height: 2px" />
-                        <p>
-                            <a href="{{ route('home.page') }}" class="footer-hover text-decoration-none text-capitalize">Home</a>
-                        </p>
-                        <p>
-                            <a href="{{ route('profile.edit') }}" class="footer-hover text-decoration-none text-capitalize">profile</a>
-                        </p>
-                        <p>
-                            <a href="#" class="footer-hover text-decoration-none text-capitalize">Contact
-                                us</a>
-                        </p>
-                    </div>
+                    <a class="storefront-tech-footer__contact" href="#contact">
+                        Need a hand choosing? <span>Talk to us <span aria-hidden="true">↗</span></span>
+                    </a>
                 </div>
+
+                <nav class="storefront-tech-footer__links" aria-label="Explore">
+                    <h2>Shop</h2>
+                    <a href="#phones">Phones</a>
+                    <a href="#computers">Computers</a>
+                    <a href="#accessories">Accessories</a>
+                    <a href="#why-buc">Why BUC?</a>
+                </nav>
+
+                <nav class="storefront-tech-footer__links" aria-label="Help and information">
+                    <h2>Help</h2>
+                    <a href="#contact">Contact us</a>
+                    <a href="{{ route('faq.preview') }}">Frequently asked questions</a>
+                    <a href="#devices">Browse devices</a>
+                </nav>
             </div>
-        </section>
+
+            <div class="storefront-tech-footer__bottom">
+                <p>&copy; {{ date('Y') }} BUC Phones. All rights reserved.</p>
+                <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+            </div>
+        </div>
     </footer>
 </section>
 <!-- footer ends -->

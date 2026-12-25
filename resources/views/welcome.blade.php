@@ -444,7 +444,7 @@
                 <span class="buc-faq-contact-icon" aria-hidden="true">✳</span>
                 <strong>Still wondering about something?</strong>
                 <p>Reach out to our team and we’ll help you find an answer.</p>
-                <a href="{{ route('home.page') }}">Get in touch <span aria-hidden="true">↗</span></a>
+                <a style="color: black;" href="{{ route('home.page') }}">Get in touch <span aria-hidden="true">↗</span></a>
             </div>
         </div>
 

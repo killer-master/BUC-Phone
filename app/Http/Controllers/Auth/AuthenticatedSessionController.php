@@ -28,7 +28,14 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $user_name = $request->user()->name;
+
+        if (Auth::user()->role === 'admin') {
+            return redirect()->route('dashboard')->with('success', 'welecome back '.$user_name.'!');
+        } else {
+            return redirect()->route('home.page')->with('success', 'welecome back '.$user_name.'!');
+        }
+        // return redirect()->intended(route('dashboard', absolute: false));
     }
 
     /**

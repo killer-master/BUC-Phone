@@ -1,17 +1,6 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+@extends('layouts.app')
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f4ef">
-    <meta name="description" content="Answers to common questions about shopping with BUC Phones.">
-    <title>Frequently asked questions | BUC Phones</title>
-    <link rel="icon" href="{{ asset('assets/images/buc-logo.jpg') }}">
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet">
-    @vite(['resources/css/app.scss', 'resources/js/app.js'])
-</head>
+@section('content')
 
 <body>
     <div class="buc-faq-page">
@@ -144,5 +133,4 @@
         </footer>
     </div>
 </body>
-
-</html>
+@endsection

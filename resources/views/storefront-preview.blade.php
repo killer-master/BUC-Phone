@@ -18,39 +18,41 @@
             <p>Great tech. A little less spendy. <a href="#devices">Find your next favourite <span aria-hidden="true">→</span></a></p>
         </div>
 
-        <header class="storefront-header">
-            <a class="storefront-brand" href="#top" aria-label="BUC home">
-                <img src="{{ asset('assets/images/buc-logo.jpg') }}" alt="" width="42" height="42">
-                <span>BUC<span class="storefront-brand-period">.</span></span>
-            </a>
+        <header class="storefront-tech-nav">
+            <div class="storefront-tech-nav__inner">
+                <a class="storefront-tech-nav__brand" href="#top" aria-label="BUC home">
+                    <img src="{{ asset('assets/images/buc-logo.jpg') }}" alt="" width="42" height="42">
+                    <span>BUC<span>.</span></span>
+                </a>
 
-            <nav class="storefront-desktop-nav" aria-label="Main navigation">
-                
-                <a href="{{ route("home.page") }}">Home</a>
-                <a href="#phones">Phones</a>
-                <a href="#computers">Computers</a>
-                <a href="#accessories">Accessories</a>
-                <a href="#why-buc">Why BUC?</a>
-            </nav>
-
-            <a class="storefront-header-link" href="#devices">
-                <span>Shop devices</span>
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
-
-            <details class="storefront-mobile-nav">
-                <summary aria-label="Open navigation menu">
-                    <span></span>
-                    <span></span>
-                </summary>
-                <nav aria-label="Mobile navigation">
+                <nav class="storefront-tech-nav__desktop" aria-label="Main navigation">
+                    <a href="#top" aria-current="page">Home</a>
                     <a href="#phones">Phones</a>
                     <a href="#computers">Computers</a>
                     <a href="#accessories">Accessories</a>
                     <a href="#why-buc">Why BUC?</a>
-                    <a href="#devices">Shop devices <span aria-hidden="true">→</span></a>
                 </nav>
-            </details>
+
+                <a class="storefront-tech-nav__action" href="#devices">
+                    <span>Explore tech</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+                <details class="storefront-tech-nav__mobile">
+                    <summary aria-label="Toggle navigation menu">
+                        <span></span>
+                        <span></span>
+                    </summary>
+                    <nav aria-label="Mobile navigation">
+                        <a href="#top">Home</a>
+                        <a href="#phones">Phones</a>
+                        <a href="#computers">Computers</a>
+                        <a href="#accessories">Accessories</a>
+                        <a href="#why-buc">Why BUC?</a>
+                        <a href="#devices">Explore tech <span aria-hidden="true">↗</span></a>
+                    </nav>
+                </details>
+            </div>
         </header>
 
         <main>
@@ -200,13 +202,41 @@
             </section>
         </main>
 
-        <footer class="storefront-footer">
-            <a class="storefront-brand" href="#top" aria-label="BUC home">
-                <img src="{{ asset('assets/images/buc-logo.jpg') }}" alt="" width="38" height="38">
-                <span>BUC<span class="storefront-brand-period">.</span></span>
-            </a>
-            <p>Good tech. Good people. That's BUC.</p>
-            <a class="storefront-back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <footer class="storefront-tech-footer">
+            <div class="storefront-tech-footer__inner">
+                <div class="storefront-tech-footer__main">
+                    <div class="storefront-tech-footer__brand-block">
+                        <a class="storefront-tech-footer__brand" href="#top" aria-label="BUC home">
+                            <img src="{{ asset('assets/images/buc-logo.jpg') }}" alt="" width="42" height="42">
+                            <span>BUC<span>.</span></span>
+                        </a>
+                        <p>Good tech for the things you do every day.</p>
+                        <a class="storefront-tech-footer__contact" href="#contact">
+                            Need a hand choosing? <span>Talk to us <span aria-hidden="true">↗</span></span>
+                        </a>
+                    </div>
+
+                    <nav class="storefront-tech-footer__links" aria-label="Explore">
+                        <h2>Explore</h2>
+                        <a href="#phones">Phones</a>
+                        <a href="#computers">Computers</a>
+                        <a href="#accessories">Accessories</a>
+                        <a href="#why-buc">Why BUC?</a>
+                    </nav>
+
+                    <nav class="storefront-tech-footer__links" aria-label="Help and information">
+                        <h2>Help</h2>
+                        <a href="#contact">Contact us</a>
+                        <a href="{{ route('faq.preview') }}">Frequently asked questions</a>
+                        <a href="#devices">Browse devices</a>
+                    </nav>
+                </div>
+
+                <div class="storefront-tech-footer__bottom">
+                    <p>&copy; {{ date('Y') }} BUC Phones. All rights reserved.</p>
+                    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+                </div>
+            </div>
         </footer>
     </div>
 </body>

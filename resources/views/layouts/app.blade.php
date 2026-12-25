@@ -27,10 +27,19 @@
     <div id="app">
         @include('partials.navbar')
         <main class="">
-            @yield('content')
+            @if (request()->routeIs('store.page'))
+                <div class="store-page-layout">
+                    @include('partials.sidebar')
+                    <section class="store-page-content" aria-label="Store products">
+                        @yield('content')
+                    </section>
+                </div>
+            @else
+                @yield('content')
+            @endif
         </main>
         @include('partials.alert')
-        {{-- @include('partials.footer') --}}
+        @include('partials.footer')
     </div>
 </body>
 

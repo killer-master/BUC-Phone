@@ -19,6 +19,7 @@ test('profile information can be updated', function () {
         ->actingAs($user)
         ->patch('/profile', [
             'name' => 'Test User',
+            'phone_number' => '+234 80 9876 5432',
             'email' => 'test@example.com',
         ]);
 
@@ -29,6 +30,7 @@ test('profile information can be updated', function () {
     $user->refresh();
 
     $this->assertSame('Test User', $user->name);
+    $this->assertSame('+234 80 9876 5432', $user->phone_number);
     $this->assertSame('test@example.com', $user->email);
     $this->assertNull($user->email_verified_at);
 });
@@ -40,6 +42,7 @@ test('email verification status is unchanged when the email address is unchanged
         ->actingAs($user)
         ->patch('/profile', [
             'name' => 'Test User',
+            'phone_number' => '+234 80 1234 5678',
             'email' => $user->email,
         ]);
 

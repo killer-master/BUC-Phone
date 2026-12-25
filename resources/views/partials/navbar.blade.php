@@ -16,36 +16,40 @@
 
         <div class="collapse navbar-collapse" id="bucPreviewNavigation">
             <ul class="navbar-nav mx-auto my-3 my-lg-0">
-                {{-- <li class="nav-item">
+                <li class="nav-item">
                     <a class="nav-link {{ request()->is('/') ? 'is-active' : '' }}"
                         href="{{ route('home.page') }}" @if (request()->is('/')) aria-current="page" @endif>Home</a>
-                </li> --}}
+                </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->is('iphone') ? 'is-active' : '' }}"
+                    <a class="nav-link {{ request()->routeIs('store.page') ? 'is-active' : '' }}"
+                        href="{{ route('store.page') }}">Store</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('iphone') ? 'is-active' : '' }}"
                         href="#">iphone</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->is('andriod') ? 'is-active' : '' }}"
+                    <a class="nav-link {{ request()->routeIs('andriod') ? 'is-active' : '' }}"
                         href="#">Andriod</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->is('ipad') ? 'is-active' : '' }}"
+                    <a class="nav-link {{ request()->routeIs('ipad') ? 'is-active' : '' }}"
                         href="#">ipad</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->is('MacBook') ? 'is-active' : '' }}"
+                    <a class="nav-link {{ request()->routeIs('MacBook') ? 'is-active' : '' }}"
                         href="#">MacBook</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->is('Watches') ? 'is-active' : '' }}"
+                    <a class="nav-link {{ request()->routeIs('Watches') ? 'is-active' : '' }}"
                         href="#">Watches</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->is('Audio') ? 'is-active' : '' }}"
+                    <a class="nav-link {{ request()->routeIs('Audio') ? 'is-active' : '' }}"
                         href="#">Audio</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->is('Accessories') ? 'is-active' : '' }}"
+                    <a class="nav-link {{ request()->routeIs('Accessories') ? 'is-active' : '' }}"
                         href="#">Accessories</a>
                 </li>
                 {{-- <li class="nav-item dropdown">
