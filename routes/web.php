@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -27,3 +28,5 @@ Route::get('/contact-us', [PageController::class, 'contact'])->name('contact.pag
 Route::view('/storefront-preview', 'storefront-preview')->name('storefront.preview');
 Route::view('/faq-preview', 'faq-preview')->name('faq.preview');
 Route::view('/test', 'reviews-preview')->name('test');
+
+Route::resource('admin/brand', BrandController::class)->except(['show'])->middleware(['auth', 'check.admin']);

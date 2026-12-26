@@ -12,6 +12,7 @@
                 'image' => 'ipone.webp',
                 'image_alt' => 'Blue iPhone shown from the back',
                 'color' => 'lavender',
+                'tone' => 'gray',
                 'badge' => 'Bestseller',
             ],
             [
@@ -22,6 +23,7 @@
                 'image' => 'ipone.webp',
                 'image_alt' => 'Blue iPhone shown from the back',
                 'color' => 'silver',
+                'tone' => 'black',
             ],
             [
                 'name' => 'Galaxy S24 Ultra',
@@ -31,6 +33,7 @@
                 'image' => 'andriod.webp',
                 'image_alt' => 'Mint Samsung Galaxy phone, front and back',
                 'color' => 'mint',
+                'tone' => 'gray',
                 'badge' => 'New arrival',
             ],
             [
@@ -41,6 +44,7 @@
                 'image' => 'ipone.webp',
                 'image_alt' => 'Blue iPhone shown from the back',
                 'color' => 'sand',
+                'tone' => 'gold',
             ],
             [
                 'name' => 'Galaxy S24+',
@@ -50,6 +54,7 @@
                 'image' => 'andriod.webp',
                 'image_alt' => 'Mint Samsung Galaxy phone, front and back',
                 'color' => 'rose',
+                'tone' => 'pink',
             ],
             [
                 'name' => 'Pixel 9 Pro',
@@ -59,6 +64,7 @@
                 'image' => 'andriod.webp',
                 'image_alt' => 'Mint Android smartphone, front and back',
                 'color' => 'blue',
+                'tone' => 'black',
             ],
             [
                 'name' => 'Reno 12 Pro',
@@ -68,6 +74,7 @@
                 'image' => 'andriod.webp',
                 'image_alt' => 'Mint Android smartphone, front and back',
                 'color' => 'lilac',
+                'tone' => 'pink',
             ],
             [
                 'name' => 'Galaxy S23 Ultra',
@@ -77,6 +84,7 @@
                 'image' => 'andriod.webp',
                 'image_alt' => 'Mint Samsung Galaxy phone, front and back',
                 'color' => 'graphite',
+                'tone' => 'black',
             ],
             [
                 'name' => 'OnePlus 12',
@@ -86,6 +94,7 @@
                 'image' => 'andriod.webp',
                 'image_alt' => 'Mint Android smartphone, front and back',
                 'color' => 'peach',
+                'tone' => 'gold',
             ],
             [
                 'name' => 'Nokia X30',
@@ -95,6 +104,7 @@
                 'image' => 'andriod.webp',
                 'image_alt' => 'Mint Android smartphone, front and back',
                 'color' => 'stone',
+                'tone' => 'white',
             ],
         ];
     @endphp
@@ -162,7 +172,9 @@
 
             <div class="store-product-grid" data-store-product-grid>
                 @foreach ($products as $product)
-                    <article class="store-product-card" data-store-product data-brand="{{ $product['brand'] }}"
+                    <article class="store-product-card" data-store-product
+                        data-product-id="{{ \Illuminate\Support\Str::slug($product['name']) }}"
+                        data-brand="{{ $product['brand'] }}" data-tone="{{ $product['tone'] }}"
                         data-price="{{ $product['price'] }}" data-name="{{ $product['name'] }}">
                         <div class="store-product-image store-product-image-{{ $product['color'] }}">
                             @if (isset($product['badge']))

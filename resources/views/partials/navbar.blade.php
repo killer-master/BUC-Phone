@@ -1,10 +1,10 @@
-<nav class="navbar navbar-expand-lg navbar-light buc-nav-preview" style="background-color: white">
+<nav class="navbar navbar-expand-lg navbar-light buc-nav-preview">
     <div class="container-fluid nav-shell px-3 px-xl-4">
         <a class="d-flex text-decoration-none" href="{{ route('home.page') }}" aria-label="buc home">
-            <img src="{{ asset('assets/images/buc-logo.jpg') }}" width="100" style="border-radius: 0.5rem;">
+            <img src="{{ asset('assets/images/buc-logo.jpg') }}" width="100" alt="BUC Phones logo">
             <span class="brand-copy align-items-center">
                 <span class="brand-name ps-2">BUC PHONES</span>
-                <span class="brand-caption">...loyal to you.</span>
+                <span class="brand-caption">Good tech. Better value.</span>
             </span>
         </a>
 
@@ -25,67 +25,33 @@
                         href="{{ route('store.page') }}">Store</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('iphone') ? 'is-active' : '' }}"
-                        href="#">iphone</a>
+                    <a class="nav-link" href="{{ route('store.page', ['brand' => 'apple']) }}#storeProducts">Apple</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('andriod') ? 'is-active' : '' }}"
-                        href="#">Andriod</a>
+                    <a class="nav-link" href="{{ route('store.page', ['brand' => 'samsung']) }}#storeProducts">Samsung</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('ipad') ? 'is-active' : '' }}"
-                        href="#">ipad</a>
+                    <a class="nav-link {{ request()->routeIs('faq.preview') ? 'is-active' : '' }}"
+                        href="{{ route('faq.preview') }}">FAQs</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('MacBook') ? 'is-active' : '' }}"
-                        href="#">MacBook</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('Watches') ? 'is-active' : '' }}"
-                        href="#">Watches</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('Audio') ? 'is-active' : '' }}"
-                        href="#">Audio</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('Accessories') ? 'is-active' : '' }}"
-                        href="#">Accessories</a>
-                </li>
-                {{-- <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle {{ request()->is('fitness', 'vip', 'saloon', 'pool', 'planning', 'rooftop', 'pastry') ? 'is-active' : '' }}"
-                        href="#" id="bucPreviewServices" role="button" data-bs-toggle="dropdown"
-                        aria-expanded="false">Services</a>
-                    <ul class="dropdown-menu" aria-labelledby="bucPreviewServices">
-                        <li><a class="dropdown-item {{ request()->is('fitness') ? 'is-active' : '' }}" href="#">Fitness Center</a></li>
-                        <li><a class="dropdown-item {{ request()->is('vip') ? 'is-active' : '' }}" href="#">VIP Lounge</a></li>
-                        <li><a class="dropdown-item {{ request()->is('saloon') ? 'is-active' : '' }}" href="#">Saloon</a></li>
-                        <li><a class="dropdown-item {{ request()->is('pool') ? 'is-active' : '' }}" href="#">Pool Bar</a></li>
-                        <li><a class="dropdown-item {{ request()->is('planning') ? 'is-active' : '' }}" href="#">Catering & event planning</a></li>
-                        <li><a class="dropdown-item {{ request()->is('rooftop') ? 'is-active' : '' }}" href="#">Rooftop Lounge</a></li>
-                        <li><a class="dropdown-item {{ request()->is('pastry') ? 'is-active' : '' }}" href="#">Pastry & Bread</a></li>
-                    </ul>
-                </li> --}}
             </ul>
 
             <ul class="navbar-nav nav-actions">
                 <li class="nav-item">
-                    <a href="#" class="cart-link position-relative"
-                        aria-label="Shopping cart">
+                    <button type="button" class="cart-link position-relative" data-bs-toggle="offcanvas"
+                        data-bs-target="#bucShoppingDrawer" data-store-drawer-tab="cart"
+                        aria-controls="bucShoppingDrawer" aria-label="Open shopping cart">
                         <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-                        @auth
-                            {{-- <span class="cart-count">{{ Auth::user()->cartItems->count() }}</span> --}}
-                        @endauth
-                    </a>
+                        <span class="cart-count" data-store-cart-count hidden>0</span>
+                    </button>
                 </li>
                 <li class="nav-item">
-                    <a href="#" class="cart-heart position-relative"
-                        aria-label="Shopping cart">
+                    <button type="button" class="cart-heart position-relative" data-bs-toggle="offcanvas"
+                        data-bs-target="#bucShoppingDrawer" data-store-drawer-tab="wishlist"
+                        aria-controls="bucShoppingDrawer" aria-label="Open saved favourites">
                         <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                        @auth
-                            {{-- <span class="cart-count">{{ Auth::user()->cartItems->count() }}</span> --}}
-                        @endauth
-                    </a>
+                        <span class="cart-count" data-store-wishlist-count hidden>0</span>
+                    </button>
                 </li>
 
                 @guest
@@ -103,11 +69,11 @@
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bucPreviewAccount">
                             @if (Auth::user()->role === 'admin')
-                                {{-- <li><a class="dropdown-item" href="{{ route('eatery.index') }}">Eatery</a></li>
-                                <li><a class="dropdown-item" href="{{ route('eaterycategory.index') }}">Eatery Categories</a></li>
-                                <li><a class="dropdown-item" href="{{ route('user.index') }}">User List</a></li>
-                                <li><a class="dropdown-item" href="{{ route('AdminHistory.index') }}">Order History</a></li>
-                                <li><hr class="dropdown-divider"></li> --}}
+                                <li><a class="dropdown-item" href="{{ route('brand.index') }}">Brand</a></li>
+                                {{-- <li><a class="dropdown-item" href="{{ route('eaterycategory.index') }}">Eatery Categories</a></li>
+                                <li><a class="dropdown-item" href="{{ route('user.index') }}">User List</a></li> --}}
+                                <li><a class="dropdown-item" href="">Order History</a></li>
+                                <li><hr class="dropdown-divider"></li>
                             @endif
                             <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profile</a></li>
                             <li><hr class="dropdown-divider"></li>
@@ -122,13 +88,10 @@
                 @endguest
 
                 <li class="nav-item">
-                    <a href="#"
-                        class="contact-link {{ request()->is('contact') ? 'active' : '' }}">Contact us</a>
+                    <a href="{{ route('contact.page') }}"
+                        class="contact-link {{ request()->routeIs('contact.page') ? 'active' : '' }}">Contact us</a>
                 </li>
             </ul>
         </div>
     </div>
 </nav>
-
-
-

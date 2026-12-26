@@ -38,6 +38,7 @@
                 @yield('content')
             @endif
         </main>
+        @include('partials.shopping-drawer')
         @include('partials.alert')
         @include('partials.footer')
     </div>

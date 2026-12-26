@@ -19,7 +19,7 @@
                         <span class="buc-carousel-eyebrow">BUC Phones</span>
                         <h1>Technology<br>for every moment.</h1>
                         <p>Discover devices that match the way you work, create and connect.</p>
-                        <a href="#" class="buc-carousel-cta">Shop the collection <i class="fa-solid fa-arrow-right"
+                        <a href="{{ route('store.page') }}" class="buc-carousel-cta">Shop the collection <i class="fa-solid fa-arrow-right"
                                 aria-hidden="true"></i></a>
                     </div>
                     <div class="buc-slide-visual">
@@ -37,7 +37,7 @@
                         <span class="buc-carousel-eyebrow">Latest selection</span>
                         <h1>Find your<br>perfect device.</h1>
                         <p>Premium phones, reliable accessories and support you can count on.</p>
-                        <a href="#" class="buc-carousel-cta">Explore devices <i class="fa-solid fa-arrow-right"
+                        <a href="{{ route('store.page') }}" class="buc-carousel-cta">Explore devices <i class="fa-solid fa-arrow-right"
                                 aria-hidden="true"></i></a>
                     </div>
                     <div class="buc-slide-visual">
@@ -56,7 +56,7 @@
                         <span class="buc-carousel-eyebrow">Built to keep you connected</span>
                         <h1>More choice.<br>Better value.</h1>
                         <p>Smart phones and everyday essentials, all in one trusted place.</p>
-                        <a href="#" class="buc-carousel-cta">View offers <i class="fa-solid fa-arrow-right"
+                        <a href="{{ route('store.page') }}" class="buc-carousel-cta">View offers <i class="fa-solid fa-arrow-right"
                                 aria-hidden="true"></i></a>
                     </div>
                     <div class="buc-slide-visual">
@@ -88,52 +88,52 @@
                     <span class="storefront-eyebrow">Good stuff, right this way</span>
                     <h2 id="storefront-categories-title">What are you <span>in the market for?</span></h2>
                 </div>
-                <a class="storefront-text-link" href="#devices">Browse all devices <span aria-hidden="true">></span></a>
+                <a class="storefront-text-link" href="{{ route('store.page') }}">Browse all devices <span aria-hidden="true">></span></a>
             </div>
 
             <div class="storefront-category-grid">
-                <a class="storefront-category-card storefront-category-iphone" href="#phones">
+                <a class="storefront-category-card storefront-category-iphone" href="{{ route('store.page', ['brand' => 'apple']) }}#storeProducts">
                     <span class="storefront-category-label">Pocket-sized magic</span>
                     <img src="{{ asset('assets/images/ipone.webp') }}" alt="" loading="lazy">
                     <span class="storefront-category-bottom"><strong>iPhones</strong><span
                             aria-hidden="true">↗</span></span>
                 </a>
-                <a class="storefront-category-card storefront-category-andriod" href="#phones">
+                <a class="storefront-category-card storefront-category-andriod" href="{{ route('store.page', ['brand' => 'samsung']) }}#storeProducts">
                     <span class="storefront-category-label">Pocket-sized magic</span>
                     <img src="{{ asset('assets/images/andriod.webp') }}" alt="" loading="lazy">
                     <span class="storefront-category-bottom"><strong>Andriod</strong><span
                             aria-hidden="true">↗</span></span>
                 </a>
-                <a class="storefront-category-card storefront-category-ipad" href="#accessories">
+                <a class="storefront-category-card storefront-category-ipad" href="{{ route('store.page') }}">
                     <span class="storefront-category-label">A little more in tune</span>
                     <img src="{{ asset('assets/images/ipad.webp') }}" alt="" loading="lazy">
                     <span class="storefront-category-bottom"><strong>iPad</strong><span aria-hidden="true">↗</span></span>
                 </a>
-                <a class="storefront-category-card storefront-category-computer" href="#computers">
+                <a class="storefront-category-card storefront-category-computer" href="{{ route('store.page') }}">
                     <span class="storefront-category-label">Big ideas, meet big screen</span>
                     <img src="{{ asset('assets/images/macbook.webp') }}" alt="" loading="lazy">
                     <span class="storefront-category-bottom"><strong>Computers</strong><span
                             aria-hidden="true">↗</span></span>
                 </a>
-                <a class="storefront-category-card storefront-category-audio" href="#accessories">
+                <a class="storefront-category-card storefront-category-audio" href="{{ route('store.page') }}">
                     <span class="storefront-category-label">A little more in tune</span>
                     <img src="{{ asset('assets/images/airpod.webp') }}" alt="" loading="lazy">
                     <span class="storefront-category-bottom"><strong>Audio</strong><span
                             aria-hidden="true">↗</span></span>
                 </a>
-                <a class="storefront-category-card storefront-category-watch" href="#accessories">
+                <a class="storefront-category-card storefront-category-watch" href="{{ route('store.page') }}">
                     <span class="storefront-category-label">The finishing touches</span>
                     <img src="{{ asset('assets/images/watch.webp') }}" alt="" loading="lazy">
                     <span class="storefront-category-bottom"><strong>Watch</strong><span
                             aria-hidden="true">↗</span></span>
                 </a>
-                <a class="storefront-category-card storefront-category-ps5" href="#accessories">
+                <a class="storefront-category-card storefront-category-ps5" href="{{ route('store.page') }}">
                     <span class="storefront-category-label">The finishing touches</span>
                     <img src="{{ asset('assets/images/ps5.jpg') }}" alt="" loading="lazy">
                     <span class="storefront-category-bottom"><strong>Play Station</strong><span
                             aria-hidden="true">↗</span></span>
                 </a>
-                <a class="storefront-category-card storefront-category-accessories" href="#accessories">
+                <a class="storefront-category-card storefront-category-accessories" href="{{ route('store.page') }}">
                     <span class="storefront-category-label">The finishing touches</span>
                     <img src="{{ asset('assets/images/keyboard.jpg') }}" alt="" loading="lazy">
                     <span class="storefront-category-bottom"><strong>Accessories</strong><span
@@ -155,7 +155,7 @@
                 </h2>
                 <p class="buc-weekly-deal-offer">Extra <strong>₦10,000 to ₦45,000 off</strong>, taken off in cart</p>
                 <p class="buc-weekly-deal-note">No promo code needed. Every device has the 12‑Month BUC Warranty.</p>
-                <a class="buc-weekly-deal-link" href="#devices">
+                <a class="buc-weekly-deal-link" href="{{ route('store.page') }}">
                     Find your next device
                     <span aria-hidden="true">↗</span>
                 </a>
@@ -214,7 +214,7 @@
                 </div>
 
                 <div class="buc-dotw-controls" aria-label="Deal carousel controls">
-                    <a class="buc-dotw-shop-all" href="#devices">Shop all deals <span aria-hidden="true">↗</span></a>
+                    <a class="buc-dotw-shop-all" href="{{ route('store.page') }}">Shop all deals <span aria-hidden="true">↗</span></a>
                     <span class="buc-dotw-count" aria-live="polite">
                         <span data-dotw-current>1</span> / <span data-dotw-total>1</span>
                     </span>
@@ -230,7 +230,7 @@
 
             <div class="buc-dotw-track" data-dotw-track tabindex="0" aria-label="Weekly device deals">
                 <article class="buc-dotw-card">
-                    <a class="buc-dotw-image buc-dotw-image-phone" href="#devices"
+                    <a class="buc-dotw-image buc-dotw-image-phone" href="{{ route('store.page') }}"
                         aria-label="Explore Android smartphones">
                         <span class="buc-dotw-offer">Extra ₦45,000 off</span>
                         <img src="{{ asset('assets/images/andriod.webp') }}" alt="Pair of mint green smartphones"
@@ -247,7 +247,7 @@
                 </article>
 
                 <article class="buc-dotw-card">
-                    <a class="buc-dotw-image buc-dotw-image-tablet" href="#devices" aria-label="Explore tablets">
+                    <a class="buc-dotw-image buc-dotw-image-tablet" href="{{ route('store.page') }}" aria-label="Explore tablets">
                         <span class="buc-dotw-offer">Extra ₦45,000 off</span>
                         <img src="{{ asset('assets/images/ipad.webp') }}" alt="Tablet" loading="lazy">
                         <span class="buc-dotw-image-arrow" aria-hidden="true">↗</span>
@@ -260,7 +260,7 @@
                     </div>
                 </article>
                 <article class="buc-dotw-card">
-                    <a class="buc-dotw-image buc-dotw-image-tablet" href="#devices" aria-label="Explore tablets">
+                    <a class="buc-dotw-image buc-dotw-image-tablet" href="{{ route('store.page') }}" aria-label="Explore tablets">
                         <span class="buc-dotw-offer">Extra ₦45,000 off</span>
                         <img src="{{ asset('assets/images/ipad.webp') }}" alt="Tablet" loading="lazy">
                         <span class="buc-dotw-image-arrow" aria-hidden="true">↗</span>
@@ -273,7 +273,7 @@
                     </div>
                 </article>
                 <article class="buc-dotw-card">
-                    <a class="buc-dotw-image buc-dotw-image-tablet" href="#devices" aria-label="Explore tablets">
+                    <a class="buc-dotw-image buc-dotw-image-tablet" href="{{ route('store.page') }}" aria-label="Explore tablets">
                         <span class="buc-dotw-offer">Extra ₦45,000 off</span>
                         <img src="{{ asset('assets/images/ipad.webp') }}" alt="Tablet" loading="lazy">
                         <span class="buc-dotw-image-arrow" aria-hidden="true">↗</span>
@@ -287,7 +287,7 @@
                 </article>
 
                 <article class="buc-dotw-card">
-                    <a class="buc-dotw-image buc-dotw-image-watch" href="#devices" aria-label="Explore smartwatches">
+                    <a class="buc-dotw-image buc-dotw-image-watch" href="{{ route('store.page') }}" aria-label="Explore smartwatches">
                         <span class="buc-dotw-offer">Extra ₦45,000 off</span>
                         <img src="{{ asset('assets/images/watch.webp') }}" alt="Smartwatch" loading="lazy">
                         <span class="buc-dotw-image-arrow" aria-hidden="true">↗</span>
@@ -300,7 +300,7 @@
                     </div>
                 </article>
                 <article class="buc-dotw-card">
-                    <a class="buc-dotw-image buc-dotw-image-watch" href="#devices" aria-label="Explore smartwatches">
+                    <a class="buc-dotw-image buc-dotw-image-watch" href="{{ route('store.page') }}" aria-label="Explore smartwatches">
                         <span class="buc-dotw-offer">Extra ₦45,000 off</span>
                         <img src="{{ asset('assets/images/watch.webp') }}" alt="Smartwatch" loading="lazy">
                         <span class="buc-dotw-image-arrow" aria-hidden="true">↗</span>
@@ -313,7 +313,7 @@
                     </div>
                 </article>
                 <article class="buc-dotw-card">
-                    <a class="buc-dotw-image buc-dotw-image-watch" href="#devices" aria-label="Explore smartwatches">
+                    <a class="buc-dotw-image buc-dotw-image-watch" href="{{ route('store.page') }}" aria-label="Explore smartwatches">
                         <span class="buc-dotw-offer">Extra ₦45,000 off</span>
                         <img src="{{ asset('assets/images/watch.webp') }}" alt="Smartwatch" loading="lazy">
                         <span class="buc-dotw-image-arrow" aria-hidden="true">↗</span>
@@ -372,7 +372,7 @@
             <h2 id="storefront-contact-title">Let's find your <span>kind of tech.</span></h2>
             <p>Have a question about a device? Our team would love to help you find the right fit.</p>
         </div>
-        <a class="storefront-button storefront-button-light" href="#devices">
+        <a class="storefront-button storefront-button-light" href="{{ route('store.page') }}">
             Explore the collection <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
     </section>
@@ -444,7 +444,7 @@
                 <span class="buc-faq-contact-icon" aria-hidden="true">✳</span>
                 <strong>Still wondering about something?</strong>
                 <p>Reach out to our team and we’ll help you find an answer.</p>
-                <a style="color: black;" href="{{ route('home.page') }}">Get in touch <span aria-hidden="true">↗</span></a>
+                <a style="color: black;" href="{{ route('contact.page') }}">Get in touch <span aria-hidden="true">↗</span></a>
             </div>
         </div>
 
