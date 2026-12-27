@@ -1,1 +1,813 @@
-1. 
+1. [27/12/2026 13:18] Leslie 2: BUC PHONES — COMPLETE E-COMMERCE STORE & ADMIN INVENTORY MANAGEMENT
+Act as a senior Laravel full-stack developer, database architect and UI/UX designer.
+
+Your task is to build a complete, production-quality phone e-commerce catalogue and inventory management system for BUC Phones using my existing Laravel project.
+
+Do not build a generic-looking AI-generated e-commerce template. The result should feel like a professionally designed, premium phone retail website.
+
+The implementation must be clean, maintainable, secure, responsive for all screen sizes and properly integrated into my existing Laravel application.
+
+
+⸻
+
+
+1. FIRST: INSPECT THE EXISTING PROJECT
+Before writing or modifying any code:
+
+1. Inspect the existing Laravel project structure.
+2. Identify the Laravel version, installed packages, frontend setup, authentication system, CSS framework and existing database configuration.
+3. Inspect existing models, migrations, controllers, routes, Blade layouts and CSS files.
+4. Identify existing reusable components and preserve them.
+5. Understand the existing website’s visual identity and design language.
+6. Check whether an admin authentication system and role-based middleware already exist.
+7. Avoid creating duplicate models, controllers, migrations, routes or authentication systems.
+
+Do not replace existing functionality unnecessarily.
+
+Work with the current project architecture and extend it.
+
+Use Laravel Blade, Eloquent ORM, Bootstrap and the existing CSS/JavaScript setup wherever possible. Do not introduce React, Vue, Inertia or another frontend framework unless the existing project already uses one or there is a compelling technical reason.
+
+Before implementing, provide a brief implementation plan. Then proceed with the development.
+
+2. DATABASE ARCHITECTURE
+Build a properly structured relational database for the phone store.
+
+The following seven models should form the foundation of the product catalogue:
+
+1. Brand
+2. Category
+3. Product
+4. ProductVariant
+5. Color
+6. ProductImage
+7. ProductSpecification
+
+Check whether any of these already exist before creating them.
+
+Brand model
+Fields:
+
+• id
+• name
+• slug
+• logo (nullable)
+• description (nullable)
+• timestamps
+
+Examples: Apple, Samsung, Google, Tecno, Infinix.
+
+Relationships:
+
+• A Brand hasMany Products.
+
+Category model
+Fields:
+
+• id
+• name
+• slug
+• parent_id (nullable)
+• description (nullable)
+• image (nullable)
+• timestamps
+
+Support parent and child categories.
+
+Examples:
+
+• Phones
+• iPhones
+• Samsung
+• Google Pixel
+• Tecno
+• Tablets
+• Laptops
+• Accessories
+• Smartwatches
+
+Relationships:
+
+• A Category hasMany Products.
+• A Category belongsTo a parent Category.
+• A Category hasMany child Categories.
+
+Product model
+This represents the actual phone model, not individual colours or storage variations.
+
+Fields:
+
+• id
+• brand_id
+• category_id
+• name
+• slug
+• description
+• status (active/inactive)
+• is_featured (boolean)
+• timestamps
+
+Example: iPhone 16 Pro.
+
+Relationships:
+
+• A Product belongsTo Brand.
+• A Product belongsTo Category.
+• A Product hasMany ProductVariants.
+• A Product hasMany ProductImages.
+• A Product hasMany ProductSpecifications.
+• A Product hasMany in-stock variants through a filtered relationship.
+
+ProductVariant model
+This represents a specific purchasable version of a product.
+
+A single phone model can have multiple variants depending on colour, storage, RAM and condition.
+
+Fields:
+
+• id
+• product_id
+• color_id
+• sku (unique)
+• storage (nullable)
+• ram (nullable)
+• condition
+• price (decimal 12,2)
+• compare_at_price (nullable)
+• stock_quantity (unsigned integer, default 0)
+• timestamps
+
+Examples:
+
+iPhone 16 Pro:
+
+• Black / 128GB / Brand New / ₦1,400,000 / 5 units
+• Black / 256GB / Brand New / ₦1,600,000 / 3 units
+• Natural Titanium / 128GB / Brand New / ₦1,400,000 / 4 units
+• Desert / 256GB / UK Used / ₦1,200,000 / 6 units
+
+Relationships:
+
+• A ProductVariant belongsTo Product.
+• A ProductVariant belongsTo Color.
+
+Important:
+Stock quantity must belong to ProductVariant, NOT Product or Category.
+[27/12/2026 13:18] Leslie 2: This allows administrators to manage inventory for every exact combination of colour, storage and condition.
+
+Prevent duplicate variant combinations using Laravel validation and appropriate database constraints. Account for nullable storage/RAM fields when enforcing uniqueness.
+
+Color model
+Fields:
+
+• id
+• name
+• slug
+• hex_code
+• timestamps
+
+Examples:
+
+• Black Titanium
+• Natural Titanium
+• Desert Titanium
+• White Titanium
+• Silver
+• Gold
+
+Relationships:
+
+• A Color hasMany ProductVariants.
+• A Color hasMany ProductImages.
+
+Colours should be reusable across different products.
+
+ProductImage model
+A phone must support multiple pictures.
+
+Fields:
+
+• id
+• product_id
+• color_id (nullable)
+• image_path
+• is_primary (boolean)
+• sort_order
+• timestamps
+
+Relationships:
+
+• A ProductImage belongsTo Product.
+• A ProductImage belongsTo Color (optional).
+
+An image with no color_id represents a general product image.
+
+An image with a color_id belongs to that particular colour.
+
+Example:
+
+iPhone 16 Pro:
+
+• General product image.
+• Natural Titanium front image.
+• Natural Titanium back image.
+• Natural Titanium side image.
+• Black Titanium front image.
+• Black Titanium back image.
+
+When a customer selects a colour, display the images associated with that colour.
+
+If a colour has no dedicated images, gracefully fall back to general product images.
+
+Support:
+
+• Multiple image uploads.
+• Image previews before saving.
+• Image removal.
+• Image replacement.
+• Primary image selection.
+• Image ordering.
+• Proper file validation.
+• Secure image storage.
+• Image optimisation where practical.
+
+Do not store image binaries directly in the database.
+
+ProductSpecification model
+Fields:
+
+• id
+• product_id
+• specification_name
+• specification_value
+• timestamps
+
+Relationships:
+
+• A ProductSpecification belongsTo Product.
+
+Examples:
+
+• Display: 6.3 inches.
+• Processor: A18 Pro.
+• Camera: 48MP.
+• Operating system: iOS.
+• Battery: Device-specific capacity.
+
+Allow administrators to add multiple specifications dynamically without needing database schema changes.
+
+3. MODEL RELATIONSHIPS
+Implement all Eloquent relationships properly inside their respective model classes.
+
+Use appropriate return types such as HasMany and BelongsTo.
+
+Ensure the relationships work in both directions.
+
+Product:
+
+• brand()
+• category()
+• variants()
+• images()
+• specifications()
+• inStockVariants()
+
+Brand:
+
+• products()
+
+Category:
+
+• products()
+• parent()
+• children()
+
+ProductVariant:
+
+• product()
+• color()
+
+Color:
+
+• variants()
+• images()
+
+ProductImage:
+
+• product()
+• color()
+
+ProductSpecification:
+
+• product()
+
+Ensure all migrations include appropriate foreign keys, indexes and deletion rules.
+
+Do not use cascading deletion for brands or categories where doing so could accidentally delete an entire product catalogue. Restrict deletion when related products exist.
+
+Use appropriate nullable constraints and database transactions when creating products and their related records.
+
+4. ADMIN DASHBOARD — PRODUCT MANAGEMENT
+Create a professional admin interface for managing the entire phone catalogue.
+
+The admin should be able to:
+
+Product management
+• Add new products.
+• Edit existing products.
+• Delete products with appropriate confirmation.
+• Activate/deactivate products.
+• Mark products as featured.
+• Search products.
+• Filter products by brand and category.
+• View product details.
+• View available inventory.
+
+Adding a new product
+Create a clean product creation form with the following sections:
+
+A. Basic information:
+
+• Product name.
+• Brand selection.
+• Category selection.
+• Description.
+• Product status.
+• Featured status.
+
+B. Product images:
+
+• Multiple image upload.
+• Image preview.
+• Remove uploaded images.
+• Set primary image.
+• Assign images to particular colours where applicable.
+
+C. Product variants:
+
+Allow the administrator to add multiple variants dynamically without leaving the form.
+
+Each variant should have:
+
+• Colour selection.
+• Storage capacity.
+• RAM.
+• Condition.
+• SKU.
+• Selling price.
+• Previous/compare-at price.
+• Stock quantity.
+[27/12/2026 13:18] Leslie 2: Allow adding and removing variant rows dynamically.
+
+For example, an administrator adding an iPhone 16 Pro should be able to create:
+
+Variant 1:
+Black / 128GB / Brand New / ₦1,400,000 / Quantity 5.
+
+Variant 2:
+Black / 256GB / Brand New / ₦1,600,000 / Quantity 3.
+
+Variant 3:
+Natural Titanium / 128GB / Brand New / ₦1,400,000 / Quantity 4.
+
+The administrator should be able to add as many variants as needed.
+
+D. Specifications:
+
+Allow the administrator to dynamically add specification name/value pairs.
+
+Example:
+
+• Display: 6.3 inches.
+• Processor: A18 Pro.
+• Camera: 48MP.
+
+Validate all inputs on the backend.
+
+Use Laravel Form Requests where appropriate.
+
+Use database transactions to ensure a product and its variants/images/specifications are saved consistently.
+
+5. ADMIN INVENTORY MANAGEMENT
+Build a dedicated inventory management section.
+
+This is a very important feature.
+
+Administrators should be able to see and manage stock at three levels:
+
+A. Category inventory:
+
+• View all categories.
+• See the total quantity of units available in each category.
+• Calculate category stock from all associated product variants.
+• Open a category to see its products.
+
+B. Product inventory:
+
+• View individual products.
+• See the total stock quantity across all their variants.
+• View stock by colour, storage and condition.
+
+C. Variant inventory:
+
+• View every individual variant.
+• Edit its stock quantity.
+• See its SKU.
+• See its price.
+• See its condition.
+• Identify out-of-stock variants.
+• Identify low-stock variants.
+
+Include:
+
+• Inventory search.
+• Category filter.
+• Product filter.
+• Stock status filter.
+• Low-stock indicators.
+• Out-of-stock indicators.
+
+Provide an easy interface for administrators to update quantities.
+
+Do not store category quantities separately. Calculate them from the stock quantities of associated product variants.
+
+Add a configurable low-stock threshold.
+
+For future scalability, structure the system so a StockMovement model can be introduced to track stock additions, sales, returns and manual adjustments.
+
+6. PUBLIC STOREFRONT — STORE PAGE
+Build a polished, premium and fully responsive store page.
+
+The store should display products in an attractive grid.
+
+Desktop layout
+• Left-hand filtering sidebar.
+• Product listing on the right.
+• Search field.
+• Sorting dropdown.
+• Product count.
+• Pagination.
+• Responsive product cards.
+
+Sidebar filters
+Allow filtering by:
+
+• Brand.
+• Category.
+• Price range.
+• Storage capacity.
+• RAM.
+• Colour.
+• Condition.
+• Availability.
+
+Filters must work together.
+
+Use Laravel query builder and Eloquent relationships to filter products from the database.
+
+Use query-string parameters so filters persist in the URL.
+
+Example:
+
+/store?brand=apple&storage=256GB&condition=brand-new
+
+Use pagination and withQueryString().
+
+Do not load the entire product catalogue into JavaScript just to perform filtering.
+
+Mobile layout
+On mobile:
+
+• Hide the permanent sidebar.
+• Add a visible Filter button.
+• Use Bootstrap Offcanvas for the mobile filter drawer.
+• Keep filter controls comfortable to use.
+• Display products in a responsive two-column grid where appropriate.
+• Ensure product cards remain readable and attractive.
+• Prevent horizontal overflow.
+
+Product cards
+Each card should display:
+
+• Main product image.
+• Brand.
+• Product name.
+• Starting price based on available variants.
+• Available stock status.
+• Featured/new badge where applicable.
+• View details action.
+
+Clicking a product should open its individual details page.
+
+7. PRODUCT DETAILS PAGE — ALL INFORMATION ON ONE PAGE
+This is one of the most important parts of the project.
+
+Every product should have its own page.
+
+Example:
+
+/store/iphone-16-pro
+
+The product details page must display all information about the selected phone in one place.
+
+Product gallery
+Display:
+
+• One large primary image.
+• Multiple thumbnail images.
+• Clickable thumbnails.
+• Image switching.
+• Appropriate image zoom/lightbox if suitable.
+
+When a customer selects a colour, update the gallery to display images assigned to that colour.
+[27/12/2026 13:18] Leslie 2: If no colour-specific images exist, use the general product images.
+
+Product information
+Display:
+
+• Brand.
+• Product name.
+• Description.
+• Current price.
+• Compare-at price, if available.
+• Stock availability.
+• Product specifications.
+
+Colour selector
+Display available colours as attractive colour swatches.
+
+Use the Color model’s hex_code.
+
+When a customer selects a colour:
+
+• Update the selected colour visually.
+• Update the available storage options.
+• Update the available conditions.
+• Update the product images.
+• Update the available stock information.
+• Update the price where necessary.
+
+Do not display colour options that have no available variants for the selected purchasing criteria unless deliberately displaying them as unavailable.
+
+Storage selector
+Display available storage capacities.
+
+Examples:
+
+• 64GB.
+• 128GB.
+• 256GB.
+• 512GB.
+• 1TB.
+• 2TB.
+
+When a customer changes colour, storage options must update to reflect the actual variants available for that colour.
+
+Disable or clearly mark unavailable combinations.
+
+Condition selector
+Support:
+
+• Brand New.
+• UK Used.
+• Foreign Used.
+
+Condition values must be consistently stored and validated.
+
+Changing condition should update available storage combinations, price and quantity.
+
+Dynamic price and stock updates
+When a customer selects a combination of colour, storage and condition, identify the matching ProductVariant.
+
+Display:
+
+• Correct selling price.
+• Compare-at price if available.
+• SKU if useful.
+• Available quantity or an appropriate stock status.
+• Purchase availability.
+
+Use JavaScript for a smooth interactive experience.
+
+All variant data should originate from Laravel.
+
+Do not trust frontend-submitted prices or quantities.
+
+Validate the selected variant and retrieve its actual price and stock from the database on the server.
+
+8. CART INTEGRATION
+Build the product selection so it can support a proper shopping cart.
+
+When a customer clicks Add to Cart:
+
+• The exact ProductVariant must be added.
+• Store the variant ID.
+• Store the requested quantity.
+• Validate stock on the backend.
+• Prevent adding quantities greater than available stock.
+• Recalculate prices from the database.
+• Never accept a customer-submitted price as authoritative.
+
+If a shopping cart already exists in the project, integrate with it rather than creating a duplicate cart system.
+
+9. DESIGN AND USER EXPERIENCE
+The website should feel like a premium phone retail brand.
+
+Design direction:
+
+• Modern.
+• Elegant.
+• Minimal.
+• Premium.
+• Futuristic but not excessive.
+• Clean typography.
+• Strong product imagery.
+• Generous whitespace.
+• Subtle animations.
+• Clear visual hierarchy.
+
+Avoid:
+
+• Generic AI-generated layouts.
+• Excessive gradients.
+• Unnecessary glassmorphism.
+• Overly rounded components everywhere.
+• Excessive animations.
+• Cluttered product cards.
+• Inconsistent spacing.
+• Oversized headings that waste space.
+
+Use the existing BUC Phones branding and colour palette.
+
+Keep the admin dashboard visually consistent with the public website while maintaining a functional dashboard layout.
+
+10. RESPONSIVENESS
+The entire system must work on:
+
+• Large desktop screens.
+• Standard laptops.
+• Tablets.
+• iPhones.
+• Android smartphones.
+• Small mobile screens.
+
+Test:
+
+• Store sidebar behaviour.
+• Mobile filter drawer.
+• Product grid.
+• Product image gallery.
+• Colour selection.
+• Storage selection.
+• Admin forms.
+• Dynamic variant rows.
+• Inventory tables.
+
+Do not simply scale down the desktop layout.
+
+Design appropriate mobile experiences.
+
+11. CODE QUALITY AND SECURITY
+Follow Laravel best practices.
+
+Requirements:
+
+• Use Eloquent relationships.
+• Use eager loading to prevent N+1 queries.
+• Use proper validation.
+• Use authorization policies or existing role middleware for admin actions.
+• Protect all admin routes.
+• Escape output in Blade.
+• Use CSRF protection.
+• Validate image MIME types and sizes.
+• Store uploads using Laravel Storage.
+• Avoid hardcoded product data in the storefront.
+• Use database transactions where multiple related records are created or modified.
+• Prevent negative stock quantities.
+• Prevent duplicate SKUs.
+• Validate variant combinations.
+• Handle missing images gracefully.
+• Handle empty categories and empty product listings.
+• Use clean and descriptive method names.
+• Avoid unnecessary code duplication.
+• Add indexes to frequently queried fields.
+
+Do not expose administrative inventory controls to ordinary customers.
+
+12. SUGGESTED FILE ORGANISATION
+Follow the existing project structure, but organise the implementation approximately like this:
+
+app/Models/
+Brand.php
+Category.php
+Product.php
+ProductVariant.php
+Color.php
+ProductImage.php
+ProductSpecification.php
+
+Http/Controllers/Admin/
+ProductController.php
+InventoryController.php
+
+Http/Requests/
+StoreProductRequest.php
+UpdateProductRequest.php
+
+resources/views/store/
+index.blade.php
+show.blade.php
+partials/
+product-card.blade.php
+product-gallery.blade.php
+product-colors.blade.php
+product-storage.blade.php
+product-specifications.blade.php
+
+admin/products/
+    index.blade.php
+    create.blade.php
+    edit.blade.php
+    show.blade.php
+
+  inventory/
+    index.blade.php
+    category.blade.php
+    product.blade.php
+Adapt this structure to the conventions already present in the project.
+
+13. IMPLEMENTATION ORDER
+Build the system in manageable stages:
+
+Stage 1: Inspect the existing project and prepare an implementation plan.
+
+Stage 2: Create or update migrations and Eloquent relationships.
+
+Stage 3: Implement product creation, editing, image uploads and variant management.
+
+Stage 4: Implement inventory management.
+
+Stage 5: Build the public store page and database-driven filtering.
+
+Stage 6: Build the product details page with interactive image, colour, storage and condition selection.
+
+Stage 7: Integrate the cart if one exists or is part of the current project scope.
+
+Stage 8: Implement responsive styling and polish the user experience.
+
+Stage 9: Test all functionality and fix errors.
+
+14. FINAL TESTING AND VERIFICATION
+Do not consider the task complete merely because the pages render.
+
+Test the following:
+
+1. An administrator can create a brand.
+2. An administrator can create a category.
+3. An administrator can add a phone.
+4. An administrator can upload multiple pictures.
+5. An administrator can associate pictures with colours.
+6. An administrator can create multiple variants.
+7. An administrator can assign different prices to variants.
+8. An administrator can assign stock quantities to variants.
+9. Category inventory totals calculate correctly.
+10. Product inventory totals calculate correctly.
+11. Customers can browse products.
+12. Customers can filter by brand, category, price and storage.
+13. Customers can open an individual phone details page.
+14. Customers can switch between colours.
+15. Images update when colours change.
+16. Storage options update when colours change.
+17. Price updates when a different variant is selected.
+18. Out-of-stock combinations cannot be purchased.
+19. Customers cannot purchase more units than available.
+20. The website works properly on mobile, tablet and desktop.
+21. Admin-only operations are protected from ordinary users.
+
+Run relevant migrations, tests and frontend build commands.
+
+Do not delete existing production data or reset the database without explicit approval.
+
+If a required change could break an existing feature, explain the risk before proceeding.
+
+15. FINAL DELIVERY REPORT
+When finished, provide:
+
+• Summary of what was implemented.
+• Models and migrations created or modified.
+• Relationships established.
+• Routes added or modified.
+• Controllers created or updated.
+• Blade views created or updated.
+• Any packages installed.
+• Commands I need to run.
+• Environment or storage configuration required.
+• Tests performed and their results.
+• Any outstanding issues.
+
+ADD A section that allows an admin to set a product to be out of stuck or currently in stock also. instead for the admin to always need to delete each individual stocks that is not currently available
+
+IMPORTANT DEVELOPMENT RULE:
+
+Double-check all code before considering it complete. Do not leave placeholder functionality, fake database records, nonfunctional buttons, incomplete forms or decorative filters that do not actually work.
+Build a real, database-driven Laravel store for BUC Phones, not just a visual prototype.

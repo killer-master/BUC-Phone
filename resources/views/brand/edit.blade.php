@@ -1,74 +1,68 @@
 @extends('layouts.app')
 
 @section('content')
-    <main class="category-edit-preview">
-        <div class="container edit-shell">
-            <nav class="edit-breadcrumb" aria-label="Breadcrumb">
+    <main class="buc-brand-edit-page">
+        <div class="buc-brand-edit-page__shell">
+            <nav class="buc-brand-breadcrumb" aria-label="Breadcrumb">
                 <a href="{{ route('home.page') }}">Home</a>
                 <span aria-hidden="true">/</span>
-                <a href="">brand</a>
+                <a href="{{ route('brand.index') }}">Brands</a>
                 <span aria-hidden="true">/</span>
-                <a href="">Categories</a>
-                <span aria-hidden="true">/</span>
-                <span class="current" aria-current="page">Edit</span>
+                <span aria-current="page">Edit</span>
             </nav>
 
-            <section class="edit-layout">
-                <aside class="edit-aside">
-                    <div>
-                        <span class="edit-aside-icon">
-                            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                        </span>
-                        <h1>Keep your menu organized.</h1>
-                        <p>Update a category name to keep your eatery menu clear and easy for guests to browse.</p>
+            <section class="buc-brand-edit-layout">
+                <aside class="buc-brand-edit-preview">
+                    <span class="buc-brand-edit-preview__eyebrow">Currently editing</span>
+                    <h1>{{ $brand->name }}</h1>
+                    <p>Keep this brand consistent throughout the BUC catalogue.</p>
+                    <div class="buc-brand-edit-preview__image">
+                        @if ($brand->logo)
+                            <img src="{{ asset('uploads/brand/' . $brand->logo) }}" alt="{{ $brand->name }}">
+                        @else
+                            <span aria-hidden="true">{{ strtoupper(substr($brand->name, 0, 1)) }}</span>
+                        @endif
                     </div>
-                    <div class="edit-current">
-                        <span class="edit-current-label">Currently editing</span>
-                        <span class="edit-current-name">{{ $brand->name }}</span>
-                    </div>
-                    <div class="preview-image-wrapper">
-                        <img src="{{ $brand->logo ? asset('uploads/brand/' . $brand->logo) : asset('images/default-brand.jpg') }}"
-                            width="200" height="200" alt="{{ $brand->name }}"
-                            class="rounded-4 preview-image shadow-sm">
-                    </div>
+                    <a href="{{ route('brand.index') }}" class="buc-brand-edit-preview__back">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        Back to brands
+                    </a>
                 </aside>
 
-                <div class="edit-form-panel">
-                    <div class="edit-form-eyebrow">Menu management</div>
-                    <h2 class="edit-form-title">Edit category</h2>
-                    <p class="edit-form-copy">Make your change below. The category name will be updated across the menu.</p>
+                <div class="buc-brand-edit-form-panel">
+                    <span class="buc-brand-heading__eyebrow">Brand management</span>
+                    <h2>Edit brand</h2>
+                    <p class="buc-brand-edit-form-panel__intro">Update the brand name or replace its logo.</p>
 
-                    <form action="{{ route('brand.update', $brand->id) }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('brand.update', $brand->id) }}" method="POST"
+                        enctype="multipart/form-data" class="buc-brand-edit-form">
                         @csrf
                         @method('PATCH')
 
-                        <div>
-                            <label for="category-preview-name" class="form-label"> name</label>
-                            <input type="text" id="category-preview-name" name="name"
-                                value="{{ old('name', $brand->name) }}"
-                                class="form-control @error('name') is-invalid @enderror" placeholder="Enter a category name"
-                                required autofocus>
+                        <div class="buc-brand-field">
+                            <label for="bucBrandEditName">Brand name</label>
+                            <input type="text" id="bucBrandEditName" name="name"
+                                value="{{ old('name', $brand->name) }}" required autofocus>
                             @error('name')
-                                <div class="edit-error" role="alert">{{ $message }}</div>
+                                <small class="buc-brand-field__error">{{ $message }}</small>
                             @else
-                                <div class="edit-field-hint">Choose a short, recognizable name customers will understand.</div>
+                                <small class="buc-brand-field__hint">Use the official brand name.</small>
                             @enderror
                         </div>
-                        <div class="col-md-6">
-                            <label for="image" class="form-label premium-label">Replace Image</label>
-                            <input type="file" class="form-control premium-input file-input" name="logo"
-                                id="logo" aria-describedby="helpId" />
 
+                        <div class="buc-brand-field">
+                            <label for="bucBrandEditLogo">Replace logo</label>
+                            <input type="file" id="bucBrandEditLogo" name="logo" accept="image/*">
                             @error('logo')
-                                <small id="helpId" class="text-danger fw-semibold"> {{ $message }} </small>
+                                <small class="buc-brand-field__error">{{ $message }}</small>
+                            @else
+                                <small class="buc-brand-field__hint">JPEG, PNG, JPG or WEBP. Maximum 1 MB.</small>
                             @enderror
                         </div>
 
-                        <div class="edit-actions">
-                            <a href="{{ route('brand.index') }}" class="edit-cancel">
-                                Cancel
-                            </a>
-                            <button type="submit" class="edit-submit">
+                        <div class="buc-brand-edit-actions">
+                            <a href="{{ route('brand.index') }}" class="buc-brand-secondary-button">Cancel</a>
+                            <button type="submit" class="buc-brand-primary-button">
                                 <i class="fa-solid fa-check" aria-hidden="true"></i>
                                 Save changes
                             </button>

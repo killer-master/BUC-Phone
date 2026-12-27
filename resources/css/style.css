@@ -331,6 +331,476 @@ body {
         }
     }
 
+    /* =================================
+       BUC BRAND ADMIN
+    ================================= */
+
+    .buc-brand-page,
+    .buc-brand-edit-page {
+        min-height: 70vh;
+        background:
+            radial-gradient(circle at 88% 5%, rgb(214 173 85 / 16%), transparent 25rem),
+            linear-gradient(180deg, #f7f5ef 0, #efede7 100%);
+    }
+
+    .buc-brand-page__shell,
+    .buc-brand-edit-page__shell {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 38px 0 72px;
+    }
+
+    .buc-brand-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 26px;
+        color: #747985;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .buc-brand-breadcrumb a {
+        color: var(--blue);
+        text-decoration: none;
+    }
+
+    .buc-brand-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+    }
+
+    .buc-brand-heading__eyebrow,
+    .buc-brand-panel__label,
+    .buc-brand-edit-preview__eyebrow {
+        display: block;
+        color: #9a762f;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+    }
+
+    .buc-brand-heading h1,
+    .buc-brand-edit-form-panel h2 {
+        margin: 5px 0 7px;
+        color: var(--black);
+        font-size: clamp(38px, 5vw, 58px);
+        font-weight: 800;
+        letter-spacing: -.055em;
+        line-height: 1;
+    }
+
+    .buc-brand-heading p,
+    .buc-brand-edit-form-panel__intro {
+        margin: 0;
+        color: #687083;
+    }
+
+    .buc-brand-primary-button,
+    .buc-brand-secondary-button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .buc-brand-primary-button {
+        border: 1px solid var(--blue);
+        background: var(--blue);
+        color: #fff;
+        box-shadow: 0 10px 24px rgb(20 43 80 / 18%);
+    }
+
+    .buc-brand-primary-button:hover {
+        border-color: #0d203e;
+        background: #0d203e;
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    .buc-brand-secondary-button {
+        border: 1px solid #d9d5ca;
+        background: #fff;
+        color: var(--blue);
+    }
+
+    .buc-brand-panel {
+        overflow: hidden;
+        border: 1px solid rgb(20 43 80 / 10%);
+        border-radius: 20px;
+        background: rgb(255 255 255 / 94%);
+        box-shadow: 0 24px 70px rgb(8 13 26 / 8%);
+    }
+
+    .buc-brand-panel__heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 28px 20px;
+        border-bottom: 1px solid #ece9df;
+    }
+
+    .buc-brand-panel__heading h2 {
+        margin: 3px 0 0;
+        color: var(--black);
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+    .buc-brand-count {
+        padding: 7px 11px;
+        border: 1px solid rgb(214 173 85 / 40%);
+        border-radius: 999px;
+        background: rgb(214 173 85 / 12%);
+        color: #80601f;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .buc-brand-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .buc-brand-table th {
+        padding: 14px 28px;
+        background: #faf9f5;
+        color: #777d89;
+        font-size: 10px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+
+    .buc-brand-table td {
+        padding: 17px 28px;
+        border-top: 1px solid #efede6;
+        color: #656b79;
+        font-size: 13px;
+    }
+
+    .buc-brand-name {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        color: var(--black) !important;
+    }
+
+    .buc-brand-name__logo,
+    .buc-brand-name__mark {
+        width: 46px;
+        height: 46px;
+        border: 1px solid #ece9df;
+        border-radius: 12px;
+        background: #fff;
+        object-fit: contain;
+    }
+
+    .buc-brand-name__mark {
+        display: grid;
+        place-items: center;
+        background: var(--blue);
+        color: var(--gold);
+        font-size: 18px;
+        font-weight: 850;
+    }
+
+    .buc-brand-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .buc-brand-action {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid #dedbd1;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--blue);
+        text-decoration: none;
+    }
+
+    .buc-brand-action:hover {
+        border-color: var(--gold);
+        background: rgb(214 173 85 / 14%);
+        color: var(--blue);
+    }
+
+    .buc-brand-action--danger {
+        color: var(--red);
+    }
+
+    .buc-brand-action--danger:hover {
+        border-color: rgb(178 31 50 / 30%);
+        background: rgb(178 31 50 / 8%);
+        color: var(--red);
+    }
+
+    .buc-brand-empty {
+        display: grid;
+        place-items: center;
+        padding: 72px 20px;
+        text-align: center;
+    }
+
+    .buc-brand-empty__icon {
+        display: grid;
+        width: 64px;
+        height: 64px;
+        place-items: center;
+        margin-bottom: 14px;
+        border-radius: 18px;
+        background: var(--blue);
+        color: var(--gold);
+        font-size: 24px;
+    }
+
+    .buc-brand-empty h3 {
+        margin: 0;
+        color: var(--black);
+    }
+
+    .buc-brand-empty p {
+        margin: 8px 0 18px;
+        color: #687083;
+    }
+
+    .buc-brand-modal__content {
+        overflow: hidden;
+        border: 0;
+        border-radius: 18px;
+    }
+
+    .buc-brand-modal__header,
+    .buc-brand-modal__footer {
+        border: 0;
+        background: #fff;
+    }
+
+    .buc-brand-modal__header h2 {
+        margin: 4px 0 0;
+        color: var(--black);
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .buc-brand-modal__body {
+        display: grid;
+        gap: 18px;
+        background: #fbfaf7;
+    }
+
+    .buc-brand-field {
+        display: grid;
+        gap: 8px;
+    }
+
+    .buc-brand-field label {
+        color: var(--black);
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .buc-brand-field input:not([type="file"]),
+    .buc-brand-field input[type="file"] {
+        width: 100%;
+        min-height: 48px;
+        border: 1px solid #d9d6cd;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--black);
+    }
+
+    .buc-brand-field input:not([type="file"]) {
+        padding: 11px 13px;
+    }
+
+    .buc-brand-field input:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgb(214 173 85 / 17%);
+        outline: 0;
+    }
+
+    .buc-brand-field__error {
+        color: var(--red);
+    }
+
+    .buc-brand-field__hint {
+        color: #7d8290;
+    }
+
+    .buc-brand-edit-layout {
+        display: grid;
+        grid-template-columns: minmax(280px, .85fr) minmax(400px, 1.15fr);
+        overflow: hidden;
+        border: 1px solid rgb(20 43 80 / 10%);
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: 0 24px 70px rgb(8 13 26 / 8%);
+    }
+
+    .buc-brand-edit-preview {
+        position: relative;
+        min-height: 560px;
+        padding: 48px;
+        background:
+            radial-gradient(circle at 90% 12%, rgb(214 173 85 / 22%), transparent 180px),
+            var(--blue);
+        color: #fff;
+    }
+
+    .buc-brand-edit-preview__eyebrow {
+        color: var(--gold);
+    }
+
+    .buc-brand-edit-preview h1 {
+        margin: 8px 0 12px;
+        color: #fff;
+        font-size: clamp(32px, 4vw, 48px);
+        font-weight: 800;
+        letter-spacing: -.045em;
+    }
+
+    .buc-brand-edit-preview p {
+        max-width: 330px;
+        color: rgb(255 255 255 / 68%);
+        line-height: 1.7;
+    }
+
+    .buc-brand-edit-preview__image {
+        display: grid;
+        width: 180px;
+        height: 180px;
+        place-items: center;
+        margin-top: 42px;
+        border: 1px solid rgb(255 255 255 / 18%);
+        border-radius: 26px;
+        background: #fff;
+        box-shadow: 0 22px 45px rgb(8 13 26 / 24%);
+        color: var(--blue);
+        font-size: 64px;
+        font-weight: 850;
+    }
+
+    .buc-brand-edit-preview__image img {
+        max-width: 72%;
+        max-height: 72%;
+        object-fit: contain;
+    }
+
+    .buc-brand-edit-preview__back {
+        position: absolute;
+        bottom: 42px;
+        left: 48px;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .buc-brand-edit-form-panel {
+        padding: 52px clamp(32px, 5vw, 70px);
+    }
+
+    .buc-brand-edit-form-panel h2 {
+        font-size: 43px;
+    }
+
+    .buc-brand-edit-form {
+        display: grid;
+        gap: 22px;
+        margin-top: 34px;
+    }
+
+    .buc-brand-edit-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    @media (max-width: 767.98px) {
+        .buc-brand-page__shell,
+        .buc-brand-edit-page__shell {
+            width: min(100% - 24px, 1180px);
+            padding-top: 24px;
+        }
+
+        .buc-brand-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .buc-brand-heading h1 {
+            font-size: 42px;
+        }
+
+        .buc-brand-table thead {
+            display: none;
+        }
+
+        .buc-brand-table,
+        .buc-brand-table tbody,
+        .buc-brand-table tr,
+        .buc-brand-table td {
+            display: block;
+            width: 100%;
+        }
+
+        .buc-brand-table tr {
+            padding: 14px;
+            border-top: 1px solid #efede6;
+        }
+
+        .buc-brand-table td {
+            padding: 8px 14px;
+            border: 0;
+        }
+
+        .buc-brand-actions {
+            justify-content: flex-start;
+        }
+
+        .buc-brand-edit-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .buc-brand-edit-preview {
+            min-height: 420px;
+            padding: 34px;
+        }
+
+        .buc-brand-edit-preview__back {
+            bottom: 34px;
+            left: 34px;
+        }
+
+        .buc-brand-edit-form-panel {
+            padding: 38px 24px;
+        }
+
+        .buc-brand-edit-actions {
+            align-items: stretch;
+            flex-direction: column-reverse;
+        }
+
+        .buc-brand-edit-actions > * {
+            width: 100%;
+        }
+    }
+
 /* =================================
    HOMEPAGE CAROUSEL
 ================================= */
